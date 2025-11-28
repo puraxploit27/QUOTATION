@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOQx Canteen Management System - Complete Premium Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a1a;
+            --accent: #FFD700;
+            --accent-light: #FFF9C4;
+            --text: #E5E5E5;
+            --text-light: #A0A0A0;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #e53e3e;
+            --card-bg: rgba(26, 26, 26, 0.8);
+            --card-border: rgba(255, 215, 0, 0.3);
+            --glow: rgba(255, 215, 0, 0.5);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: radial-gradient(ellipse at center, #1a1a1a 0%, #0a0a0a 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gold-text {
+            background: linear-gradient(135deg, #FFD700, #FFEC8B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .particles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+            100% { text-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.6); }
+        }
+        
+        .tagline {
+            font-size: 1.4rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        
+        .project-highlights {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .highlight {
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--accent);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            border: 1px solid var(--card-border);
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .highlight:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+        }
+        
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .tab {
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .tab:hover::before {
+            left: 100%;
+        }
+        
+        .tab:hover {
+            background-color: rgba(255, 215, 0, 0.05);
+            color: var(--accent-light);
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--accent);
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 3rem;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            margin-bottom: 3rem;
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.6s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .module-card {
+            background: linear-gradient(145deg, rgba(26,26,26,0.9), rgba(20,20,20,0.9));
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border-left: 4px solid var(--accent);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255,215,0,0.03), transparent);
+            z-index: 0;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,215,0,0.1);
+        }
+        
+        .module-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .module-title {
+            font-size: 1.8rem;
+            color: var(--accent);
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .price-tag {
+            background: linear-gradient(135deg, var(--accent), #FFEC8B);
+            color: #0a0a0a;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .feature-list {
+            list-style-type: none;
+        }
+        
+        .feature-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-list li:hover {
+            transform: translateX(10px);
+        }
+        
+        .feature-list li:before {
+            content: "✦";
+            color: var(--accent);
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .tech-badge {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin: 0.3rem;
+            font-size: 0.9rem;
+            border: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+        }
+        
+        .tech-badge:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .aws-badge {
+            background: #ff9900;
+            color: #232f3e;
+            font-weight: 600;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .tech-item {
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+        }
+        
+        .tech-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 215, 0, 0.1);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+        }
+        
+        .tech-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        
+        .code-block {
+            background: #0a0a0a;
+            color: var(--accent-light);
+            padding: 2rem;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 2rem 0;
+            font-family: 'Courier New', monospace;
+            border: 1px solid var(--card-border);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        
+        .code-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent);
+        }
+        
+        .architecture-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .arch-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid var(--card-border);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .arch-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255,215,0,0.03), transparent);
+            z-index: 0;
+        }
+        
+        .arch-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        
+        .arch-card h4 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .arch-card ul {
+            list-style-type: none;
+        }
+        
+        .arch-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .arch-card li:before {
+            content: "▸";
+            color: var(--accent);
+            margin-right: 8px;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 4rem auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 4rem;
+            width: 50%;
+            padding: 0 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            position: relative;
+            border: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-content:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,215,0,0.1);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 30px;
+            width: 0;
+            height: 0;
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            border-left: 12px solid var(--card-bg);
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::after {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 30px;
+            width: 0;
+            height: 0;
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            border-right: 12px solid var(--card-bg);
+        }
+        
+        .timeline-date {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .timeline-milestone {
+            display: inline-block;
+            background: var(--accent);
+            color: #0a0a0a;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 1rem;
+            font-weight: 700;
+        }
+        
+        .total-cost {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), rgba(255,215,0,0.2));
+            color: white;
+            padding: 4rem;
+            border-radius: 20px;
+            margin: 4rem 0;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            border: 1px solid var(--card-border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .total-cost::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,215,0,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .total-amount {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin: 2rem 0;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .database-section {
+            background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(255,215,0,0.05));
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            border: 1px solid var(--card-border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .database-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,215,0,0.03)"/></svg>');
+            background-size: cover;
+        }
+        
+        .database-section h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .database-section h3 i {
+            margin-right: 10px;
+        }
+        
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 215, 0, 0.03);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+            33% {
+                transform: translate(30px, -50px) rotate(120deg) scale(1.1);
+            }
+            66% {
+                transform: translate(-20px, 20px) rotate(240deg) scale(0.9);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg) scale(1);
+            }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 4rem 0;
+            color: var(--text-light);
+            border-top: 1px solid var(--card-border);
+            margin-top: 4rem;
+            background: rgba(10, 10, 10, 0.9);
+        }
+        
+        .user-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .user-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--card-border);
+            transition: transform 0.3s ease;
+        }
+        
+        .user-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .user-card h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .detail-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--card-border);
+        }
+        
+        .detail-card h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .detail-card h4 i {
+            margin-right: 10px;
+            color: var(--success);
+        }
+        
+        .payment-terms {
+            background: linear-gradient(135deg, rgba(76,175,80,0.1), rgba(255,215,0,0.05));
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            border: 1px solid var(--card-border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .support-section {
+            background: linear-gradient(135deg, rgba(255,152,0,0.1), rgba(255,215,0,0.05));
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            border: 1px solid var(--card-border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .support-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .support-feature {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .support-feature i {
+            font-size: 2rem;
+            color: var(--warning);
+            margin-bottom: 1rem;
+        }
+        
+        .deliverables-list {
+            columns: 2;
+            margin: 1.5rem 0;
+        }
+        
+        .deliverables-list li {
+            margin-bottom: 0.8rem;
+            break-inside: avoid;
+        }
+        
+        .ai-section {
+            background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(74,144,226,0.1));
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            border: 1px solid var(--card-border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .blockchain-section {
+            background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(46,196,182,0.1));
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            border: 1px solid var(--card-border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .advanced-tech {
+            background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(255,215,0,0.05));
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            border: 1px solid var(--card-border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .slide-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 5px rgba(255,215,0,0.5); }
+            50% { box-shadow: 0 0 20px rgba(255,215,0,0.8), 0 0 30px rgba(255,215,0,0.6); }
+            100% { box-shadow: 0 0 5px rgba(255,215,0,0.5); }
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -10px;
+                right: auto;
+                border-right: 12px solid var(--card-bg);
+                border-left: none;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .deliverables-list {
+                columns: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements" id="floatingElements"></div>
+    
+    <div class="particles-container" id="particles"></div>
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1 class="gold-text">NOQx Canteen Management System</h1>
+                <p class="tagline">Complete Digital Solution for Campus Canteens</p>
+                <div class="project-highlights">
+                    <div class="highlight"><i class="fas fa-mobile-alt"></i> Multi-Platform Apps</div>
+                    <div class="highlight"><i class="fas fa-chart-line"></i> Real-time Analytics</div>
+                    <div class="highlight"><i class="fas fa-shield-alt"></i> Secure OTP Authentication</div>
+                    <div class="highlight"><i class="fas fa-bolt"></i> 2.5 Month Delivery</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="nav-tabs">
+            <div class="tab active" data-tab="overview">Project Overview</div>
+            <div class="tab" data-tab="modules">Modules & Pricing</div>
+            <div class="tab" data-tab="architecture">System Architecture</div>
+            <div class="tab" data-tab="timeline">Development Timeline</div>
+            <div class="tab" data-tab="technical">Technical Details</div>
+            <div class="tab" data-tab="support">Support & Delivery</div>
+        </div>
+        
+        <!-- Overview Tab -->
+        <div class="tab-content active" id="overview">
+            <h2 class="gold-text slide-in">Project Overview</h2>
+            <p class="slide-in">The NOQx Canteen Management System is a comprehensive digital ecosystem designed to revolutionize campus canteen operations. This end-to-end solution digitizes the complete food ordering and management process, reducing physical queues and enhancing user experience through modern technology.</p>
+            
+            <div class="module-card slide-in">
+                <h3 class="gold-text">Problem Statement</h3>
+                <p>Traditional campus canteens face numerous challenges:</p>
+                <ul class="feature-list">
+                    <li>Long queues during peak hours leading to student dissatisfaction</li>
+                    <li>Manual order processing causing delays and errors</li>
+                    <li>Lack of real-time inventory management</li>
+                    <li>Difficulty in tracking sales and customer preferences</li>
+                    <li>No digital payment or meal plan options</li>
+                    <li>Inefficient communication between students and canteen staff</li>
+                </ul>
+            </div>
+            
+            <div class="module-card slide-in">
+                <h3 class="gold-text">Solution Benefits</h3>
+                <div class="detail-grid">
+                    <div class="detail-card">
+                        <h4><i class="fas fa-users"></i> For Students/Teachers</h4>
+                        <p>Pre-order meals, avoid queues, track orders in real-time, flexible meal plans, and earn rewards for regular usage.</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4><i class="fas fa-utensils"></i> For Canteen Staff</h4>
+                        <p>Streamlined order management, real-time updates, performance tracking, and simplified payment processing.</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4><i class="fas fa-chart-bar"></i> For Management</h4>
+                        <p>Comprehensive analytics, inventory management, sales tracking, and data-driven decision making capabilities.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="module-card slide-in">
+                <h3 class="gold-text">Target Users</h3>
+                <div class="user-cards">
+                    <div class="user-card">
+                        <h4>Students/Teachers</h4>
+                        <p>Primary users who order food through the mobile app with Christ University email verification</p>
+                    </div>
+                    <div class="user-card">
+                        <h4>Canteen Workers</h4>
+                        <p>Kitchen staff who prepare orders and manage workflow through the dedicated worker app</p>
+                    </div>
+                    <div class="user-card">
+                        <h4>Canteen Managers</h4>
+                        <p>Administrators who oversee operations, inventory, and staff through the web dashboard</p>
+                    </div>
+                    <div class="user-card">
+                        <h4>NOQx Administrators</h4>
+                        <p>System administrators who manage the platform, users, and overall system configuration</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Modules & Pricing Tab -->
+        <div class="tab-content" id="modules">
+            <h2 class="gold-text slide-in">Module-Wise Price Breakdown</h2>
+            
+            <div class="module-card slide-in">
+                <div class="module-header">
+                    <h3 class="module-title">1. Student / Teacher / Visitor App</h3>
+                    <span class="price-tag">₹1,35,000</span>
+                </div>
+                <ul class="feature-list">
+                    <li>Secure OTP-based login system with phone verification</li>
+                    <li>Christ University email domain validation</li>
+                    <li>Flexible meal plan system with multiple options:
+                        <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                            <li>Bulk purchase: ₹100 for 100 meals</li>
+                            <li>Daily plan: ₹8 per day</li>
+                            <li>Weekly plan: ₹30 per week</li>
+                        </ul>
+                    </li>
+                    <li>Gamified reward & streak system to encourage regular usage</li>
+                    <li>Time-slot based ordering to distribute canteen load evenly</li>
+                    <li>Real-time order tracking with bin OTP verification for collection</li>
+                    <li>Visitor ordering system with additional ₹2 surcharge</li>
+                    <li>Push notifications for order status updates</li>
+                    <li>Comprehensive order history and user profile management</li>
+                    <li>Favorite items and quick reordering functionality</li>
+                    <li>Dietary preference tracking and recommendations</li>
+                </ul>
+            </div>
+            
+            <div class="module-card slide-in">
+                <div class="module-header">
+                    <h3 class="module-title">2. Canteen Worker App (APK)</h3>
+                    <span class="price-tag">₹62,000</span>
+                </div>
+                <ul class="feature-list">
+                    <li>Worker-specific OTP-based authentication</li>
+                    <li>Streamlined order workflow: Accept → Preparing → Ready</li>
+                    <li>Intelligent bin assignment system for order collection</li>
+                    <li>Real-time menu and stock updates</li>
+                    <li>Daily earnings tracking and withdrawal request system</li>
+                    <li>Performance metrics and order completion statistics</li>
+                    <li>Preparation time tracking and optimization</li>
+                    <li>Low stock alerts and inventory requests</li>
+                    <li>Shift management and break scheduling</li>
+                </ul>
+            </div>
+            
+            <div class="module-card slide-in">
+                <div class="module-header">
+                    <h3 class="module-title">3. Canteen Manager Dashboard (Web)</h3>
+                    <span class="price-tag">₹78,000</span>
+                </div>
+                <ul class="feature-list">
+                    <li>Live orders view with real-time status updates</li>
+                    <li>Bin allocation tracking and management system</li>
+                    <li>Dynamic menu and pricing control interface</li>
+                    <li>Automated stock alerts and intelligent inventory management</li>
+                    <li>Visitor vs student order analytics and reporting</li>
+                    <li>Comprehensive sales analytics (daily/weekly/monthly reports)</li>
+                    <li>Staff performance tracking and management tools</li>
+                    <li>Withdrawal request approval system</li>
+                    <li>OTP-bin verification system oversight</li>
+                    <li>Peak hour analysis and capacity planning</li>
+                    <li>Waste tracking and reduction analytics</li>
+                </ul>
+            </div>
+            
+            <div class="module-card slide-in">
+                <div class="module-header">
+                    <h3 class="module-title">4. NOQx Admin Dashboard (Internal)</h3>
+                    <span class="price-tag">₹95,000</span>
+                </div>
+                <ul class="feature-list">
+                    <li>Multi-college onboarding and management system</li>
+                    <li>Canteen onboarding and configuration wizard</li>
+                    <li>Comprehensive user management with block/unblock capabilities</li>
+                    <li>Time-slot capacity control and optimization</li>
+                    <li>Pricing and meal-plan configuration across institutions</li>
+                    <li>Comprehensive revenue analytics and reporting</li>
+                    <li>Commission tracking and management system</li>
+                    <li>Advanced reward rules engine configuration</li>
+                    <li>Bulk notification and marketing campaign management</li>
+                    <li>Visitor order monitoring and analytics dashboard</li>
+                    <li>Advanced reporting with data export capabilities</li>
+                    <li>System health monitoring and performance analytics</li>
+                </ul>
+            </div>
+            
+            <div class="module-card slide-in">
+                <div class="module-header">
+                    <h3 class="module-title">5. Backend + API System</h3>
+                    <span class="price-tag">₹69,000</span>
+                </div>
+                <ul class="feature-list">
+                    <li>High-performance Node.js backend with Express.js framework</li>
+                    <li>Secure authentication and OTP service with rate limiting</li>
+                    <li>Customizable rewards engine with configurable logic</li>
+                    <li>Advanced meal-plan management system</li>
+                    <li>Real-time stock and order management logic</li>
+                    <li>Multiple payment gateway integration (Razorpay, Stripe)</li>
+                    <li>Real-time status updates using WebSockets</li>
+                    <li>Secure RESTful APIs with comprehensive documentation</li>
+                    <li>Database design, optimization, and migration scripts</li>
+                    <li>Background job processing for notifications and reports</li>
+                    <li>API rate limiting and security middleware</li>
+                </ul>
+            </div>
+            
+            <div class="total-cost slide-in">
+                <h3 class="gold-text">TOTAL PROJECT COST</h3>
+                <div class="total-amount gold-text">₹4,39,000</div>
+                <p>Four Lakh Thirty-Nine Thousand Only</p>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">Excluding taxes | 6 months post-deployment support included</p>
+            </div>
+            
+            <div class="payment-terms slide-in">
+                <h3 class="gold-text"><i class="fas fa-file-invoice-dollar"></i> Payment Terms & Schedule</h3>
+                <div class="detail-grid">
+                    <div class="detail-card">
+                        <h4>50% - Project Kickoff</h4>
+                        <p>Due upon project initiation. Covers initial setup, design, and core development activities.</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4>40% - Module Completion</h4>
+                        <p>Due after all modules are developed, integrated, and internal testing is completed.</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4>10% - Final Delivery</h4>
+                        <p>Due upon successful deployment, app store submissions, and project handover.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- System Architecture Tab -->
+        <div class="tab-content" id="architecture">
+            <h2 class="gold-text slide-in">System Architecture</h2>
+            
+            <div class="module-card slide-in">
+                <h3 class="gold-text">Technology Stack</h3>
+                <div style="margin: 1.5rem 0;">
+                    <h4>Mobile Applications</h4>
+                    <span class="tech-badge">Flutter / React Native</span>
+                    <span class="tech-badge">Firebase Auth (OTP)</span>
+                    <span class="tech-badge">Firebase Cloud Messaging</span>
+                    <span class="tech-badge">Redux / Provider</span>
+                    <span class="tech-badge">Google Maps Integration</span>
+                </div>
+                
+                <div style="margin: 1.5rem 0;">
+                    <h4>Backend System</h4>
+                    <span class="tech-badge">Node.js Runtime</span>
+                    <span class="tech-badge">Express.js Framework</span>
+                    <span class="tech-badge">JWT Authentication</span>
+                    <span class="tech-badge">Socket.io (Real-time)</span>
+                    <span class="tech-badge">RESTful API Design</span>
+                    <span class="tech-badge">Redis Caching</span>
+                </div>
+                
+                <div class="database-section slide-in">
+                    <h3><i class="fas fa-database"></i> Database Architecture - AWS Infrastructure</h3>
+                    <p>Our system leverages AWS cloud database services for optimal performance, scalability, and reliability:</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0;">
+                        <span class="tech-badge aws-badge">Amazon DynamoDB - NoSQL</span>
+                        <span class="tech-badge aws-badge">Amazon RDS (PostgreSQL)</span>
+                        <span class="tech-badge aws-badge">Amazon ElastiCache (Redis)</span>
+                    </div>
+                    <p style="margin-top: 1rem;"><strong>Benefits:</strong> Automatic scaling, high availability (99.99% uptime), managed backups, point-in-time recovery, and built-in security features.</p>
+                    <p><strong>Data Distribution:</strong> User profiles and orders in DynamoDB for high performance, relational data in RDS for complex queries, and Redis for session management and caching.</p>
+                </div>
+                
+                <div style="margin: 1.5rem 0;">
+                    <h4>Web Dashboards</h4>
+                    <span class="tech-badge">React.js / Next.js</span>
+                    <span class="tech-badge">Tailwind CSS</span>
+                    <span class="tech-badge">Chart.js & D3.js</span>
+                    <span class="tech-badge">Redux Toolkit</span>
+                    <span class="tech-badge">PWA Capabilities</span>
+                </div>
+            </div>
+            
+            <div class="module-card slide-in">
+                <h3 class="gold-text">System Architecture Overview</h3>
+                <p>The NOQx system follows a microservices-based architecture with clear separation of concerns and scalable components:</p>
+                
+                <div class="architecture-container">
+                    <div class="arch-card">
+                        <h4>Frontend Layer</h4>
+                        <ul>
+                            <li><strong>Student/Teacher App:</strong> Cross-platform mobile application built with Flutter/React Native</li>
+                            <li><strong>Canteen Worker App:</strong> Android APK optimized for kitchen workflow</li>
+                            <li><strong>Canteen Manager Dashboard:</strong> Responsive React.js web application</li>
+                            <li><strong>NOQx Admin Dashboard:</strong> Comprehensive internal management system</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="arch-card">
+                        <h4>Backend Services</h4>
+                        <ul>
+                            <li><strong>API Gateway:</strong> Unified entry point with rate limiting and security</li>
+                            <li><strong>Authentication Service:</strong> OTP, JWT, and session management</li>
+                            <li><strong>Order Service:</strong> Complete order lifecycle management</li>
+                            <li><strong>Payment Service:</strong> Multi-gateway payment processing</li>
+                            <li><strong>Notification Service:</strong> Real-time push and email notifications</li>
+                            <li><strong>Analytics Service:</strong> Business intelligence and reporting</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="arch-card">
+                        <h4>Data Layer</h4>
+                        <ul>
+                            <li><strong>DynamoDB:</strong> Primary database for users, orders, and menus</li>
+                            <li><strong>RDS (PostgreSQL):</strong> Relational data for reporting and analytics</li>
+                            <li><strong>ElastiCache (Redis):</strong> Session storage and caching layer</li>
+                            <li><strong>S3:</strong> File storage for images and documents</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="module-card slide-in">
+                <h3 class="gold-text">Security Implementation</h3>
+                <div class="detail-grid">
+                    <div class="detail-card">
+                        <h4><i class="fas fa-lock"></i> Data Protection</h4>
+                        <p>End-to-end encryption for all data transmissions using TLS 1.3. Database encryption at rest and in transit.</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4><i class="fas fa-user-shield"></i> Authentication</h4>
+                        <p>JWT-based authentication with short expiration times. OTP verification for all user logins with rate limiting.</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4><i class="fas fa-shield-alt"></i> Authorization</h4>
+                        <p>Role-based access control with fine-grained permissions for different user types and operations.</p>
+                    </div>
+                </div>
+                <ul class="feature-list" style="margin-top: 1.5rem;">
+                    <li>Input validation and sanitization to prevent injection attacks</li>
+                    <li>Regular security audits and penetration testing</li>
+                    <li>API rate limiting and DDoS protection</li>
+                    <li>Secure password policies and session management</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Development Timeline Tab -->
+        <div class="tab-content" id="timeline">
+            <h2 class="gold-text slide-in">Development Timeline: 2.5 Months (10 Weeks)</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item slide-in">
+                    <div class="timeline-content pulse-glow">
+                        <div class="timeline-date">Week 1-2 <span class="timeline-milestone">Planning & Design</span></div>
+                        <h3>Project Setup & Planning Phase</h3>
+                        <ul class="feature-list">
+                            <li>Comprehensive requirements gathering and scope finalization</li>
+                            <li>UI/UX design for all applications with client approval cycles</li>
+                            <li>Database schema design and architecture planning</li>
+                            <li>Technology stack setup and development environment configuration</li>
+                            <li>Project management setup with Agile methodology (2-week sprints)</li>
+                            <li>API documentation and specification finalization</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item slide-in">
+                    <div class="timeline-content pulse-glow">
+                        <div class="timeline-date">Week 3-4 <span class="timeline-milestone">Backend Development</span></div>
+                        <h3>Core Backend Development Phase</h3>
+                        <ul class="feature-list">
+                            <li>AWS infrastructure setup and database configuration</li>
+                            <li>Authentication system implementation with OTP and JWT</li>
+                            <li>User management and profile APIs development</li>
+                            <li>Order management system with real-time updates</li>
+                            <li>Payment gateway integration and testing</li>
+                            <li>WebSocket implementation for real-time notifications</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item slide-in">
+                    <div class="timeline-content pulse-glow">
+                        <div class="timeline-date">Week 5-6 <span class="timeline-milestone">Mobile App Development</span></div>
+                        <h3>Mobile Applications Development</h3>
+                        <ul class="feature-list">
+                            <li>Student/Teacher app UI implementation and API integration</li>
+                            <li>Canteen worker app development with optimized workflow</li>
+                            <li>Real-time features implementation and push notifications</li>
+                            <li>Payment integration and meal plan functionality</li>
+                            <li>Cross-platform testing and optimization</li>
+                            <li>Beta testing with selected user groups</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item slide-in">
+                    <div class="timeline-content pulse-glow">
+                        <div class="timeline-date">Week 7-8 <span class="timeline-milestone">Dashboard Development</span></div>
+                        <h3>Web Dashboards Development</h3>
+                        <ul class="feature-list">
+                            <li>Canteen manager dashboard with real-time analytics</li>
+                            <li>NOQx admin dashboard with comprehensive management tools</li>
+                            <li>Advanced reporting and data visualization features</li>
+                            <li>Role-based access control implementation</li>
+                            <li>Responsive design testing across devices</li>
+                            <li>Integration testing with mobile apps and backend</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item slide-in">
+                    <div class="timeline-content pulse-glow">
+                        <div class="timeline-date">Week 9 <span class="timeline-milestone">Testing & QA</span></div>
+                        <h3>Testing & Quality Assurance Phase</h3>
+                        <ul class="feature-list">
+                            <li>Comprehensive testing (unit, integration, system, UAT)</li>
+                            <li>Performance optimization and load testing</li>
+                            <li>Security audit and vulnerability assessment</li>
+                            <li>Cross-platform compatibility testing</li>
+                            <li>User acceptance testing with stakeholders</li>
+                            <li>Bug fixes and performance improvements</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item slide-in">
+                    <div class="timeline-content pulse-glow">
+                        <div class="timeline-date">Week 10 <span class="timeline-milestone">Deployment</span></div>
+                        <h3>Deployment & Handover Phase</h3>
+                        <ul class="feature-list">
+                            <li>Production environment setup and configuration</li>
+                            <li>CI/CD pipeline implementation for automated deployments</li>
+                            <li>App Store/Play Store submission and approval process</li>
+                            <li>User training sessions and documentation delivery</li>
+                            <li>Project handover and support initiation</li>
+                            <li>Post-deployment monitoring and optimization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="module-card slide-in">
+                <h3 class="gold-text">Key Deliverables & Milestones</h3>
+                <ul class="deliverables-list">
+                    <li>Complete UI/UX Design System</li>
+                    <li>Student/Teacher Mobile Application</li>
+                    <li>Canteen Worker Android Application</li>
+                    <li>Canteen Manager Web Dashboard</li>
+                    <li>NOQx Admin Web Dashboard</li>
+                    <li>Backend API System with Documentation</li>
+                    <li>Database Design and Migration Scripts</li>
+                    <li>Payment Gateway Integration</li>
+                    <li>Real-time Notification System</li>
+                    <li>Analytics and Reporting Module</li>
+                    <li>Security Implementation and Testing</li>
+                    <li>Deployment and CI/CD Pipeline</li>
+                    <li>User Training Materials</li>
+                    <li>Technical Documentation</li>
+                    <li>6 Months Support Agreement</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Technical Details Tab -->
+        <div class="tab-content" id="technical">
+            <h2 class="gold-text slide-in">Technical Implementation Details</h2>
+            
+            <div class="module-card slide-in">
+                <h3 class="gold-text">Backend API - Order Creation with Validation</h3>
+                <p>Complete Node.js/Express implementation for creating orders with comprehensive validation:</p>
+                <div class="code-block">
+// Order Controller - Complete Implementation
+const createOrder = async (req, res) => {
+    try {
+        const { userId, items, mealPlanUsed, timeSlot, specialInstructions } = req.body;
+        
+        // Input validation
+        if (!userId || !items || !Array.isArray(items) || items.length === 0) {
+            return res.status(400).json({ 
+                error: 'Invalid request: userId and items array are required' 
+            });
+        }
+        
+        // Validate user exists and is active
+        const user = await User.findById(userId).select('+mealPlan.balance +userType +isActive');
+        if (!user || !user.isActive) {
+            return res.status(404).json({ error: 'User not found or account inactive' });
+        }
+        
+        // Check if selected time slot is available
+        const currentTime = new Date();
+        const [startHour, startMinute] = timeSlot.split('-')[0].split(':');
+        const slotTime = new Date();
+        slotTime.setHours(parseInt(startHour), parseInt(startMinute), 0, 0);
+        
+        if (currentTime > slotTime) {
+            return res.status(400).json({ error: 'Selected time slot has already passed' });
+        }
+        
+        // Check meal plan eligibility
+        if (mealPlanUsed) {
+            if (user.mealPlan.balance <= 0) {
+                return res.status(400).json({ 
+                    error: 'Insufficient meal plan balance',
+                    currentBalance: user.mealPlan.balance
+                });
+            }
+            
+            // Validate meal plan is active
+            if (user.mealPlan.status !== 'active') {
+                return res.status(400).json({ error: 'Meal plan is not active' });
+            }
+        }
+        
+        // Calculate total and validate stock availability
+        let totalAmount = 0;
+        const validatedItems = [];
+        
+        for (let item of items) {
+            const menuItem = await MenuItem.findById(item.menuItemId)
+                .select('name price stock isAvailable preparationTime');
+            
+            if (!menuItem) {
+                return res.status(400).json({ 
+                    error: `Menu item not found: ${item.menuItemId}` 
+                });
+            }
+            
+            if (!menuItem.isAvailable) {
+                return res.status(400).json({ 
+                    error: `Item currently unavailable: ${menuItem.name}` 
+                });
+            }
+            
+            if (menuItem.stock < item.quantity) {
+                return res.status(400).json({ 
+                    error: `Insufficient stock for ${menuItem.name}`,
+                    available: menuItem.stock,
+                    requested: item.quantity
+                });
+            }
+            
+            totalAmount += menuItem.price * item.quantity;
+            validatedItems.push({
+                menuItemId: item.menuItemId,
+                name: menuItem.name,
+                price: menuItem.price,
+                quantity: item.quantity,
+                preparationTime: menuItem.preparationTime
+            });
+        }
+        
+        // Apply visitor surcharge if applicable
+        if (user.userType === 'visitor') {
+            totalAmount += 2; // ₹2 visitor surcharge
+        }
+        
+        // Generate unique order ID and bin OTP
+        const orderId = `ORD${Date.now()}${Math.random().toString(36).substr(2, 5)}`.toUpperCase();
+        const binOTP = Math.floor(1000 + Math.random() * 9000);
+        
+        // Calculate estimated preparation time
+        const maxPreparationTime = Math.max(...validatedItems.map(item => item.preparationTime));
+        const estimatedReadyTime = new Date(currentTime.getTime() + maxPreparationTime * 60000);
+        
+        // Create order document
+        const order = new Order({
+            orderId,
+            userId,
+            items: validatedItems,
+            totalAmount,
+            mealPlanUsed,
+            timeSlot,
+            specialInstructions,
+            status: 'pending',
+            binOTP,
+            estimatedReadyTime,
+            createdAt: currentTime,
+            updatedAt: currentTime
+        });
+        
+        await order.save();
+        
+        // Update meal plan balance if used
+        if (mealPlanUsed) {
+            await User.findByIdAndUpdate(userId, {
+                $inc: { 'mealPlan.balance': -1 },
+                $set: { 'mealPlan.lastUsed': currentTime }
+            });
+        }
+        
+        // Update menu item stock levels
+        for (let item of validatedItems) {
+            await MenuItem.findByIdAndUpdate(item.menuItemId, {
+                $inc: { stock: -item.quantity }
+            });
+        }
+        
+        // Send real-time notification to canteen
+        io.to('canteen-workers').emit('new-order', {
+            orderId: order.orderId,
+            items: order.items,
+            timeSlot: order.timeSlot,
+            estimatedReadyTime: order.estimatedReadyTime
+        });
+        
+        // Send push notification to user
+        await sendPushNotification(userId, {
+            title: 'Order Confirmed!',
+            body: `Your order #${order.orderId} has been placed successfully.`,
+            data: { orderId: order.orderId, type: 'order_confirmed' }
+        });
+        
+        res.status(201).json({
+            message: 'Order created successfully',
+            order: {
+                orderId: order.orderId,
+                totalAmount: order.totalAmount,
+                status: order.status,
+                estimatedReadyTime: order.estimatedReadyTime,
+                binOTP: order.binOTP
+            }
+        });
+        
+    } catch (error) {
+        console.error('Order creation error:', error);
+        
+        // Specific error handling for different scenarios
+        if (error.name === 'ValidationError') {
+            return res.status(400).json({ 
+                error: 'Validation failed', 
+                details: Object.values(error.errors).map(e => e.message) 
+            });
+        }
+        
+        if (error.name === 'CastError') {
+            return res.status(400).json({ error: 'Invalid data format' });
+        }
+        
+        res.status(500).json({ 
+            error: 'Internal server error',
+            reference: `ERR-${Date.now()}`
+        });
+    }
+};
+                </div>
+            </div>
+            
+            <div class="ai-section slide-in">
+                <h3 class="gold-text"><i class="fas fa-brain"></i> AI-Powered Features</h3>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="tech-icon"><i class="fas fa-chart-line"></i></div>
+                        <h4>Demand Forecasting</h4>
+                        <p>LSTM networks predict order patterns</p>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon"><i class="fas fa-robot"></i></div>
+                        <h4>Smart Recommendations</h4>
+                        <p>Collaborative filtering for personalized suggestions</p>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon"><i class="fas fa-camera"></i></div>
+                        <h4>Computer Vision</h4>
+                        <p>Food quality detection with YOLOv5</p>
+                    </div>
+                    <div class="tech-item">
+                        <div class="tech-icon"><i class="fas fa-comments"></i></div>
+                        <h4>Sentiment Analysis</h4>
+                        <p>BERT model for feedback analysis</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="blockchain-section slide-in">
+                <h3 class="gold-text"><i class="fas fa-link"></i> Blockchain Security Layer</h3>
+                <div class="code-block">
+// Smart Contract for Payment Verification
+pragma solidity ^0.8.0;
+
+contract NOQxPaymentVerification {
+    struct PaymentRecord {
+        address user;
+        uint256 amount;
+        uint256 timestamp;
+        string orderId;
+        bool verified;
+    }
+    
+    mapping(string => PaymentRecord) public payments;
+    address private admin;
+    
+    event PaymentVerified(string orderId, address user, uint256 amount);
+    
+    modifier onlyAdmin() {
+        require(msg.sender == admin, "Only admin can perform this action");
+        _;
+    }
+    
+    constructor() {
+        admin = msg.sender;
+    }
+    
+    function verifyPayment(string memory orderId, uint256 amount) public {
+        payments[orderId] = PaymentRecord({
+            user: msg.sender,
+            amount: amount,
+            timestamp: block.timestamp,
+            orderId: orderId,
+            verified: true
+        });
+        
+        emit PaymentVerified(orderId, msg.sender, amount);
+    }
+    
+    function getPaymentRecord(string memory orderId) public view returns (PaymentRecord memory) {
+        return payments[orderId];
+    }
+}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Support & Delivery Tab -->
+        <div class="tab-content" id="support">
+            <h2 class="gold-text slide-in">Support, Maintenance & Delivery</h2>
+            
+            <div class="support-section slide-in">
+                <h3 class="gold-text"><i class="fas fa-headset"></i> 6 Months Post-Deployment Support</h3>
+                <p>Comprehensive support package to ensure smooth operation and address any issues:</p>
+                
+                <div class="support-features">
+                    <div class="support-feature">
+                        <i class="fas fa-bug"></i>
+                        <h4>Bug Fixes</h4>
+                        <p>Priority bug resolution with 24-hour response time for critical issues</p>
+                    </div>
+                    <div class="support-feature">
+                        <i class="fas fa-tools"></i>
+                        <h4>Technical Support</h4>
+                        <p>Dedicated technical support for system configuration and troubleshooting</p>
+                    </div>
+                    <div class="support-feature">
+                        <i class="fas fa-sync-alt"></i>
+                        <h4>System Updates</h4>
+                        <p>Regular system updates for security patches and performance improvements</p>
+                    </div>
+                    <div class="support-feature">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Performance Monitoring</h4>
+                        <p>Continuous monitoring of system performance and user experience</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="module-card slide-in">
+                <h3 class="gold-text">Delivery & Handover Process</h3>
+                <div class="detail-grid">
+                    <div class="detail-card">
+                        <h4><i class="fas fa-code"></i> Source Code Delivery</h4>
+                        <p>Complete source code handover with comprehensive documentation, including setup guides, API documentation, and deployment scripts.</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4><i class="fas fa-graduation-cap"></i> Training Sessions</h4>
+                        <p>Three comprehensive training sessions for administrators, managers, and staff covering all system features and troubleshooting.</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4><i class="fas fa-book"></i> Documentation</h4>
+                        <p>Complete technical and user documentation, including API references, database schema, and operational guides.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="module-card slide-in">
+                <h3 class="gold-text">Success Metrics & KPIs</h3>
+                <p>We measure project success through these key performance indicators:</p>
+                <div class="detail-grid">
+                    <div class="detail-card">
+                        <h4><i class="fas fa-mobile-alt"></i> User Adoption</h4>
+                        <p>Target: 80% of campus population using the app within 3 months of launch</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4><i class="fas fa-clock"></i> Order Processing Time</h4>
+                        <p>Target: Reduce average order processing time by 60% compared to manual system</p>
+                    </div>
+                    <div class="detail-card">
+                        <h4><i class="fas fa-chart-line"></i> System Performance</h4>
+                        <p>Target: 99.5% uptime with sub-2-second response times for all critical operations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>PURAV X TECHS - Complete Digital Transformation Solution</p>
+            <p>© 2025 PURAV TECHS. All rights reserved. | Contact: PURAVUMESH33@GMAIL.COM | Phone: +91-9900085466</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize floating elements
+            initFloatingElements();
+            
+            // Initialize particles
+            initParticles();
+            
+            // Tab functionality
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    tab.classList.add('active');
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // Re-initialize animations for the new tab
+                    setTimeout(initScrollAnimations, 100);
+                });
+            });
+            
+            // Initialize scroll animations
+            initScrollAnimations();
+            
+            // GSAP animations
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Animate elements on scroll
+            gsap.utils.toArray('.slide-in').forEach(element => {
+                gsap.fromTo(element, {
+                    opacity: 0,
+                    y: 50
+                }, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 80%",
+                        end: "bottom 20%",
+                        toggleActions: "play none none reverse"
+                    }
+                });
+            });
+            
+            // Pulse animation for important elements
+            gsap.to('.pulse-glow', {
+                boxShadow: "0 0 20px rgba(255,215,0,0.8)",
+                duration: 2,
+                repeat: -1,
+                yoyo: true,
+                ease: "power1.inOut"
+            });
+            
+            // Timeline animations
+            gsap.utils.toArray('.timeline-item').forEach((item, i) => {
+                gsap.fromTo(item, {
+                    opacity: 0,
+                    x: i % 2 === 0 ? -100 : 100
+                }, {
+                    opacity: 1,
+                    x: 0,
+                    duration: 1,
+                    scrollTrigger: {
+                        trigger: item,
+                        start: "top 80%",
+                        end: "bottom 20%",
+                        toggleActions: "play none none reverse"
+                    }
+                });
+            });
+        });
+        
+        function initFloatingElements() {
+            const container = document.getElementById('floatingElements');
+            for (let i = 0; i < 15; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.style.width = `${Math.random() * 100 + 50}px`;
+                element.style.height = element.style.width;
+                element.style.top = `${Math.random() * 100}%`;
+                element.style.left = `${Math.random() * 100}%`;
+                element.style.animationDelay = `${Math.random() * 10}s`;
+                element.style.animationDuration = `${Math.random() * 20 + 15}s`;
+                container.appendChild(element);
+            }
+        }
+        
+        function initParticles() {
+            const container = document.getElementById('particles');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            container.appendChild(renderer.domElement);
+            
+            // Create golden particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 500;
+            
+            const posArray = new Float32Array(particlesCount * 3);
+            
+            for(let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 10;
+            }
+            
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.02,
+                color: 0xFFD700,
+                transparent: true,
+                opacity: 0.6
+            });
+            
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+            
+            camera.position.z = 5;
+            
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                particlesMesh.rotation.x += 0.001;
+                particlesMesh.rotation.y += 0.001;
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+        
+        function initScrollAnimations() {
+            // Re-initialize all slide-in elements for the current tab
+            const slideIns = document.querySelectorAll('.slide-in');
+            slideIns.forEach(el => {
+                el.classList.remove('active');
+                setTimeout(() => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight * 0.8) {
+                        el.classList.add('active');
+                    }
+                }, 100);
+            });
+        }
+        
+        // Scroll event listener for manual activation
+        window.addEventListener('scroll', () => {
+            const slideIns = document.querySelectorAll('.slide-in:not(.active)');
+            slideIns.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
+                    el.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
